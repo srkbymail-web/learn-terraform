@@ -1,6 +1,6 @@
 resource "aws_security_group" "dynamic" {
   name = "dynamic-demo"
-
+  description = "Allow TLS inbound traffic and all outbound traffic"
   dynamic "ingress" {
     for_each = var.ingress_rules
 
