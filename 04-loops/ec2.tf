@@ -1,7 +1,7 @@
 resource "aws_instance" "roboshop" {
-  count = 10
-  ami           = "ami-0055977a6e828a4f4"
-  instance_type = var.environment == "dev" ? "t3.micro" : "t3.large" # key = expression? "true_value" : "False_value"
+  count = length(var.instances)
+  ami           = var.ami_id
+  instance_type = var.instance_type
   vpc_security_group_ids = [
         aws_security_group.common.id,
         aws_security_group.roboshop[count.index].id
@@ -18,6 +18,7 @@ resource "aws_security_group" "common" {
   ingress {
     from_port        = 0
     to_port          = 0
+
     protocol         = "-1"
     cidr_blocks      = ["0.0.0.0/0"]
   }
